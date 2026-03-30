@@ -157,7 +157,7 @@ const { data, error } = await supabase
                 <div className="flex justify-between items-start mb-4">
                   <div>
                     <p className="text-sm text-muted-foreground">
-                      Order #{order.id.slice(0, 8).toUpperCase()}
+                      Order #{order.public_order_id}
                     </p>
                     <p className="text-xs text-muted-foreground">
                       Placed on{" "}
@@ -206,9 +206,6 @@ const { data, error } = await supabase
                   <span className="font-medium">
                     Total: {formatPrice(order.total_amount)}
                   </span>
-                  <Button variant="outline" size="sm">
-                    View Details
-                  </Button>
                 </div>
               </div>
             ))}

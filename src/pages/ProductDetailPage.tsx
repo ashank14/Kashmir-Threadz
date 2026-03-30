@@ -7,7 +7,7 @@ import { Minus, Plus, Check, Truck, Shield, MapPin } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
-
+import { FaWhatsapp } from "react-icons/fa";
 
 const ProductDetailPage = () => {
   const { id } = useParams<{ id: string }>();
@@ -139,6 +139,22 @@ const handleAddToCart = () => {
     : 0;
 
   /* ---------- Render ---------- */
+
+    const handleWhatsApp = () => {
+      const phone = "917006639835"; // replace with your number (no +, include country code)
+
+      const message = `Hi, I'm interested in this product:
+      ${product.name}
+      Price: ₹${displayPrice}
+      ${selectedSize ? `Size: ${selectedSize}` : ""}
+      Quantity: ${quantity}
+
+      Link: ${window.location.href}`;
+
+      const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+
+      window.open(url, "_blank");
+  };
 
   return (
     <Layout>
@@ -287,6 +303,16 @@ const handleAddToCart = () => {
               disabled={isOutOfStock}
             >
               {isOutOfStock ? "Out of Stock" : "Add to Cart"}
+            </Button>
+
+            <Button
+              size="lg"
+              variant="outline"
+              className="w-full mb-6 text-lg font-semibold bg-green-500 hover:bg-green-600 text-white flex items-center justify-center gap-2"
+              onClick={handleWhatsApp}
+            >
+              <FaWhatsapp className="h-5 w-5" />
+              Chat on WhatsApp
             </Button>
 
             {/* Trust Section */}

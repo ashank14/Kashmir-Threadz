@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Layout from "@/components/layout/Layout";
 import { useCart } from "@/context/CartContext";
@@ -27,18 +27,25 @@ const CheckoutPage = () => {
     .regex(/^\d{6}$/, "PIN code must be 6 digits"),
 });
   const { items, totalPrice, clearCart } = useCart();
-  const { isAuthenticated, user, setShowLoginModal } = useAuth();
-
+  const { isAuthenticated, user, setShowLoginModal, phone } = useAuth();
   const [isProcessing, setIsProcessing] = useState(false);
-
   const [address, setAddress] = useState({
     name: "",
-    phone: "",
+    phone: phone?.replace("+91", "") || "",
     address: "",
     city: "",
     state: "",
     pincode: "",
   });
+
+  useEffect(() => {
+    if (phone) {
+      setAddress((prev) => ({
+        ...prev,
+        phone: phone.replace("+91", ""),
+      }));
+    }
+  }, [phone]);
 
   const finalTotal = totalPrice >= 5000 ? totalPrice : totalPrice + 0;
 
@@ -162,12 +169,17 @@ const handlePayment = async () => {
               />
 
               <Label>Phone *</Label>
-              <Input
-                value={address.phone}
-                onChange={(e) =>
-                  setAddress({ ...address, phone: e.target.value })
-                }
-              />
+            <Input
+              type="tel"
+              placeholder="Enter phone number"
+              value={address.phone}
+              onChange={(e) =>
+                setAddress({
+                  ...address,
+                  phone: e.target.value.replace(/\D/g, "").slice(0, 10),
+                })
+              }
+            />
 
               <Label>Address *</Label>
               <Input

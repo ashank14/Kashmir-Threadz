@@ -11,6 +11,8 @@ interface AuthContextType {
   logout: () => Promise<void>;
   showLoginModal: boolean;
   setShowLoginModal: (show: boolean) => void;
+  phone: string | null;
+  setPhone: (phone: string) => void;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -19,6 +21,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [user, setUser] = useState<User | null>(null);
   const [showLoginModal, setShowLoginModal] = useState(false);
+  const [phone, setPhone] = useState<string | null>(null);
 
   /* ---------- Sync Supabase session ---------- */
   useEffect(() => {
@@ -50,6 +53,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       type: "sms",
     });
     if (error) throw error;
+    setPhone(phone); 
   };
 
   const logout = async () => {
@@ -67,6 +71,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         logout,
         showLoginModal,
         setShowLoginModal,
+        phone,        
+        setPhone
       }}
     >
       {children}

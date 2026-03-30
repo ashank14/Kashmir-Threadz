@@ -23,6 +23,7 @@ import Shipping from "./pages/Shipping";
 import Terms from "./pages/Terms";
 import Contact from "./pages/Contact";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
+import ScrollToTop from "./components/ScrollToTop";
 
 const queryClient = new QueryClient();
 
@@ -36,6 +37,7 @@ const App = () => (
           <Sonner />
           <OTPLoginModal />
           <BrowserRouter>
+          <ScrollToTop   /> 
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/category/:slug" element={<CategoryPage />} />
